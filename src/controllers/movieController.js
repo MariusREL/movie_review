@@ -122,3 +122,63 @@ export const createMovie = async (req, res) => {
     });
   }
 };
+
+// update movie
+// Endpoint: PUT /movies/:id
+
+export const updateMovie = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { title, director, releaseYear, genre } = req.body;
+    const movie = await Movie.findByPk(id);
+
+    if (!movie) {
+      return res.status(404).json({
+        success: false,
+        message: `movie with id ${id} was not found.`,
+      });
+    }
+    await movie.update({
+      ...(title && { title }),
+      ...(director && { director }),
+      ...(releaseYear && { releaseYear: parseInt(releaseYear) }),
+      ...(genre && { genre }),
+    });
+    const updatedMovie = await Movie.findByPk(id, {
+      include: [
+        {
+          model: Review,
+          as: "reviews",
+          attributes: [
+            "id",
+            "reviewAuthor",
+            "reviewText",
+            "rating",
+            "createdAt",
+          ],
+        },
+      ],
+    });
+    res.status(200).json({
+      success: true,
+      message: "movie updated successfully",
+      data: updatedMovie,
+    });
+  } catch (error) {
+    console.error("Error in updateMovie:", error);
+
+    if (error.name === "SequelizeValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: "Validation error",
+        errors: error.errors.map((e) => e.message),
+      });
+    }
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to update movie",
+      error: error.message,
+    });
+  }
+};

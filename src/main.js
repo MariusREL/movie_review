@@ -1,16 +1,14 @@
 import express from "express";
-import database from "../database.js";
+import movieRoutes from "./routes/movieRoutes.js";
 
 const app = express();
 
 app.use(express.json());
 
-app.use(express.urlencoded({ extended: false }));
+app.use("/movies", movieRoutes);
 
 app.get("/test", (req, res) => {
-  res.json({ message: "test endpoints works" });
+  res.json({ message: "Test endpoint works!" });
 });
-
-// app.use('/movies', moviesRouter)
 
 export default app;
