@@ -75,3 +75,50 @@ export const getMovieById = async (req, res) => {
     });
   }
 };
+
+// Create new movie
+// endpoint: POST /movies
+
+export const createMovie = async (req, res) => {
+  try {
+    const { title, director, releaseYear, genre } = req.body;
+
+    if (!title || !director || !releaseYear || !genre) {
+      return res.status(400).json({
+        success: false,
+        message: "All fields are required: title, director, releaseYear, genre",
+      });
+    }
+    if (isNaN(releaseYear)) {
+      return res.status(400).json({
+        success: false,
+        message: "releaseYear must be a valid number",
+      });
+    }
+    const movie = await Movie.create({
+      title,
+      director,
+      releaseYear: parseInt(releaseYear),
+      genre,
+    });
+    res.status(201).json({
+      success: true,
+      message: "Movie created successfulyl",
+      data: movie,
+    });
+  } catch (err) {
+    console.log("error created in createmovie", err);
+    if (err.name === "SequelizeValidationError") {
+      return res.status(400).json({
+        success: false,
+        message: "validation error",
+        errors: err.errors.map((e) => e.message),
+      });
+    }
+    res.status(500).json({
+      success: false,
+      message: "movie creation failed",
+      error: err.message,
+    });
+  }
+};
