@@ -1,5 +1,7 @@
 import { Movie, Review } from "../models/index.js";
 
+// Get all movies
+// endpoint: GET /movies
 export const getAllMovies = async (req, res) => {
   try {
     const movies = await Movie.findAll({
@@ -32,6 +34,9 @@ export const getAllMovies = async (req, res) => {
     });
   }
 };
+
+// Get single movie
+// Endpoint: GET /movies/:id
 
 export const getMovieById = async (req, res) => {
   try {
