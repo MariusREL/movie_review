@@ -3,20 +3,7 @@ import database from "../database.js";
 import Movie from "./models/movie.js";
 import Review from "./models/Review.js";
 
-Movie.hasMany(Review, {
-  foreignKey: "movieId",
-  as: "reviews",
-  onDelete: "Cascade",
-});
-
-Review.belongsTo(Movie, {
-  foreignKey: "movieId",
-  as: "movie",
-});
-
 database.sync({ alter: false });
-Movie.sync();
-Review.sync();
 
 const app = express();
 
