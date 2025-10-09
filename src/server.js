@@ -1,6 +1,12 @@
 import app from "./main.js";
+import { syncDatabase } from "./models/index.js";
 
-const port = 3000;
-app.listen(port, () => {
-  console.log(`Now available on localhost:${port}`);
-});
+const PORT = 3000;
+
+const startServer = async () => {
+  await syncDatabase();
+  app.listen(PORT, () => {
+    console.log(`🚀 Server is running on port ${PORT}`);
+  });
+};
+startServer();

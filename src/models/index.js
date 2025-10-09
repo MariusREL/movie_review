@@ -1,5 +1,5 @@
-import Movie from "./movie";
-import Review from "./Review";
+import Movie from "./Movie.js";
+import Review from "./Review.js";
 
 Movie.hasMany(Review, {
   foreignKey: "movieId",
