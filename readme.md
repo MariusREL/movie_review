@@ -28,33 +28,32 @@ A RESTful API for managing movies and their reviews, built for Fjellfilm."descri
 
 "npm install",
 
-1. **Clone the repository:**"Create a .env file in the root directory with DB_SERVER, DB_NAME, DB_USER, DB_PASSWORD, DB_PORT, PORT",
+1. **Clone the repository:**
+   Create a .env file in the root directory with DB_SERVER, DB_NAME, DB_USER, DB_PASSWORD, DB_PORT, PORT",
 
-   ````bash"node src/server.js"
+   bash"node src/server.js"
 
    git clone <your-repo-url>],
 
    cd movie_review"server_url": "http://localhost:3000",
 
-   ```"dependencies": [
-   ````
+   dependencies": [
 
 {"package": "express", "version": "^4.18.2", "purpose": "Web framework for REST API"},
 
 2. **Install dependencies:**{"package": "mssql", "version": "^10.0.1", "purpose": "Microsoft SQL Server client"},
 
-   ````bash{"package": "sequelize", "version": "^6.35.0", "purpose": "ORM for database operations"},
+   bash{"package": "sequelize", "version": "^6.35.0", "purpose": "ORM for database operations"},
 
    npm install{"package": "tedious", "version": "^16.6.1", "purpose": "TDS protocol driver (required by mssql)"},
 
-   ```{"package": "dotenv", "version": "^16.3.1", "purpose": "Load environment variables"}
-   ````
+   {"package": "dotenv", "version": "^16.3.1", "purpose": "Load environment variables"}
 
 ],
 
 3. **Create a `.env` file in the root directory:**"database_schema": {
 
-   ````env"movies": {
+   env"movies": {
 
    DB_SERVER=localhost"id": "INT, PRIMARY KEY, IDENTITY",
 
@@ -68,19 +67,17 @@ A RESTful API for managing movies and their reviews, built for Fjellfilm."descri
 
    PORT=3000"createdAt": "DATETIME2, NOT NULL",
 
-   ```"updatedAt": "DATETIME2, NOT NULL"
-   ````
+   updatedAt": "DATETIME2, NOT NULL"
 
 },
 
 4. **Start the server:**"reviews": {
 
-   ````bash"id": "INT, PRIMARY KEY, IDENTITY",
+   bash"id": "INT, PRIMARY KEY, IDENTITY",
 
    node src/server.js"movieId": "INT, FOREIGN KEY → Movies(id)",
 
-   ```"reviewAuthor": "NVARCHAR(255), NOT NULL",
-   ````
+   reviewAuthor": "NVARCHAR(255), NOT NULL",
 
 "reviewText": "NVARCHAR(MAX), NOT NULL, 10-2000 chars",
 
@@ -296,7 +293,6 @@ The server will run on `http://localhost:3000`"rating": "INT, NOT NULL, 1-5",
 
 }
 
-```
 movie_review/
 ├── .env
 ├── .gitignore
@@ -305,30 +301,28 @@ movie_review/
 ├── README.md
 ├── Movie_Review_API.postman_collection.json
 └── src/
-    ├── main.js
-    ├── server.js
-    ├── controllers/
-    │   ├── movieController.js
-    │   └── reviewController.js
-    ├── models/
-    │   ├── Movie.js
-    │   ├── Review.js
-    │   └── index.js
-    └── routes/
-        ├── movieRoutes.js
-        └── reviewRoutes.js
-```
+├── main.js
+├── server.js
+├── controllers/
+│ ├── movieController.js
+│ └── reviewController.js
+├── models/
+│ ├── Movie.js
+│ ├── Review.js
+│ └── index.js
+└── routes/
+├── movieRoutes.js
+└── reviewRoutes.js
 
 ## 🔧 Error Handling
 
 All errors return JSON in this format:
 
-```json
+json
 {
-  "success": false,
-  "message": "Error description"
+"success": false,
+"message": "Error description"
 }
-```
 
 ### Common Errors:
 
