@@ -56,15 +56,14 @@ export const createReview = async (req, res) => {
     });
   } catch (err) {
     console.error("error in createreview", err);
-    if (error.name === "SequelizeValidationError") {
-      // Model-level validation failed (e.g., rating out of range in model)
+    if (err.name === "SequelizeValidationError") {
       return res.status(400).json({
         success: false,
         message: "Validation error",
         errors: error.errors.map((e) => e.message),
       });
     }
-    if (error.name === "SequelizeForeignKeyConstraintError") {
+    if (err.name === "SequelizeForeignKeyConstraintError") {
       return res.status(400).json({
         success: false,
         message: "Invalid movie ID",
